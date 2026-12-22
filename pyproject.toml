@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unity-3d-agent-harness"
+version = "0.1.0"
+description = "Deterministic zero-LLM verification harness for autonomous Unity 3D asset, shader, and render pipelines."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "DFY Graphics Lab", email = "founder@dafeiyu1127.xyz" }]
+dependencies = [
+  "numpy>=1.26",
+  "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+u3d-pixel-gate = "unity_3d_agent_harness.pixel_gate:main"
+u3d-scope-guard = "unity_3d_agent_harness.scope_guard:main"
+u3d-board = "unity_3d_agent_harness.board:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
